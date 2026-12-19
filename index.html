@@ -101,7 +101,7 @@ html,body{width:100%;min-height:100%;background:linear-gradient(135deg,#1a0a2e 0
     <h2>캣블록 소개</h2>
     <p>캣블록은 누구나 아는 블록 쌓기 퍼즐 게임입니다. 줄을 지울 때마다 고양이 울음소리가 납니다.</p>
     <p><strong>조작법</strong> · 좌우 버튼으로 이동, ↑ 버튼으로 회전, ↓ 버튼으로 빠르게 내리기, 떨어뜨리기 버튼으로 한 번에 내립니다. 키보드는 방향키와 스페이스를 쓸 수 있습니다.</p>
-    <p><strong>점수</strong> · 가로 한 줄을 채우면 줄이 사라지고 점수를 얻습니다. 줄을 많이 지울수록 레벨이 올라가며, 속도는 모든 레벨에서 같습니다.</p>
+    <p><strong>점수</strong> · 가로 한 줄을 채우면 줄이 사라지고 점수를 얻습니다. 줄을 많이 지울수록 레벨이 올라 속도가 빨라집니다.</p>
     <p><strong>도우미</strong> · 조각이 내려갈 세로 칸이 연하게 표시되고 맨 아래에 ▼가 나타납니다. 잘못 놓았을 때는 되돌리기 버튼으로 게임마다 1번 되돌릴 수 있습니다.</p>
     <p><strong>공지</strong> · 이 게임은 이름, 사진, 위치 같은 개인정보를 수집하지 않습니다. 최고 점수는 내 기기에만 저장되며 서버로 전송되지 않습니다.</p>
   </div>
@@ -396,7 +396,7 @@ function place(){
     score+=([0,100,300,500,800][cleared]||800)*level;
     if(lines>=level*5){
       level++;
-      // 속도는 모든 단계에서 동일하게 고정
+      dropInterval=Math.max(450,1100-(level-1)*60);
       playLevelUp();
       spawnLevelUpBurst();
     }
@@ -467,7 +467,7 @@ function loop(ts){
 
 function startGame(){
   bestAtStart=best;
-  board=newBoard();score=0;level=1;lines=0;dropTimer=0;dropInterval=1400;running=true;lockTimer=0;
+  board=newBoard();score=0;level=1;lines=0;dropTimer=0;dropInterval=1100;running=true;lockTimer=0;
   walkCat.active=false;walkCat.timer=0;
   bag=[];refillBag();
   undoLeft=1;undoSnap=null;updateUndoBtn();
